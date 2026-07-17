@@ -1,5 +1,161 @@
+:root {
+    --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Tiles follow the 5b/7a card spec (56px); keys follow 6a (34px wide), which
+       makes the keyboard the widest element and so it sets the card width. */
+    --tile-size: clamp(42px, 12vw, 56px);
+    --tile-font: clamp(20px, 6vw, 26px);
+    --tile-gap: clamp(5px, 1.8vw, 9px);
+    --key-width: clamp(22px, 6.5vw, 34px);
+    --key-wide-width: clamp(40px, 11vw, 56px);
+    --key-gap: clamp(4px, 1.4vw, 6px);
+    --key-height: 44px;
+}
+
+:root[data-theme='dark'] {
+    --page-bg: #191b1f;
+    --card-bg: #251f30;
+    --overlay-bg: rgba(37, 31, 48, 0.95);
+    --text: #f5efe4;
+    --muted: #a89db8;
+    --footer: #7d7292;
+    --accent: #ff7d70;
+
+    --btn-bg: #ff6b5e;
+    --btn-text: #fff;
+    --btn-shadow: #c74a3e;
+    --btn-hover: #ff8378;
+    --btn-neutral-bg: #f5efe4;
+    --btn-neutral-text: #2f2a3d;
+    --btn-neutral-shadow: #b8ae9e;
+    --btn-neutral-hover: #fff;
+
+    --tile-correct-bg: #3fbf7f;
+    --tile-correct-text: #0d2a1c;
+    --tile-correct-shadow: #2a8a5b;
+    --tile-misplaced-bg: #ffc53d;
+    --tile-misplaced-text: #6b4d00;
+    --tile-misplaced-shadow: #b8891c;
+    --tile-wrong-bg: #453d59;
+    --tile-wrong-text: #8d829f;
+    --tile-wrong-shadow: #332c44;
+    --tile-empty-bg: #2d2739;
+    --tile-empty-border: #3d3550;
+    --tile-filled-border: #6b5f85;
+    --tile-empty-shadow: #1c1726;
+
+    --key-bg: #3a3350;
+    --key-text: #f5efe4;
+    --key-shadow: #292339;
+    --key-hover: #453d59;
+    --key-wrong-bg: #2a2438;
+    --key-wrong-text: #5a5170;
+
+    --dot-idle: #3d3550;
+
+    --toggle-bg: #3a3350;
+    --toggle-shadow: #292339;
+    --toggle-hover: #453d59;
+}
+
+:root[data-theme='light'] {
+    --page-bg: #f1e7d8;
+    --card-bg: #fdf6ec;
+    --overlay-bg: rgba(253, 246, 236, 0.95);
+    --text: #2f2a3d;
+    --muted: #7d7568;
+    --footer: #a89c88;
+    --accent: #ff6b5e;
+
+    --btn-bg: #ff6b5e;
+    --btn-text: #fff;
+    --btn-shadow: #d94f43;
+    --btn-hover: #ff8378;
+    --btn-neutral-bg: #2f2a3d;
+    --btn-neutral-text: #fff;
+    --btn-neutral-shadow: #1c1826;
+    --btn-neutral-hover: #443d59;
+
+    --tile-correct-bg: #3fbf7f;
+    --tile-correct-text: #fff;
+    --tile-correct-shadow: #2f9e68;
+    --tile-misplaced-bg: #ffc53d;
+    --tile-misplaced-text: #6b4d00;
+    --tile-misplaced-shadow: #d9a520;
+    --tile-wrong-bg: #cfc4b2;
+    --tile-wrong-text: #fdf6ec;
+    --tile-wrong-shadow: #b3a68f;
+    --tile-empty-bg: #fff;
+    --tile-empty-border: #eee2cf;
+    --tile-filled-border: #d9c9ae;
+    --tile-empty-shadow: #e8dcc9;
+
+    --key-bg: #fff;
+    --key-text: #2f2a3d;
+    --key-shadow: #e0d4c0;
+    --key-hover: #fffdf8;
+    --key-wrong-bg: #ece1ce;
+    --key-wrong-text: #b3a68f;
+
+    --dot-idle: #e8dcc9;
+
+    --toggle-bg: #fff;
+    --toggle-shadow: #e0d4c0;
+    --toggle-hover: #fffdf8;
+}
+
 body {
-    background-color: black;
-    color: #fff;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: var(--font);
+}
+
+/* The theme toggle adds this class for the length of the switch, so recolouring
+   every surface animates. It is removed afterwards so the rest of the game stays
+   on its own timings.
+
+   This is a colour cross-fade with no movement, so it is deliberately NOT gated
+   behind prefers-reduced-motion -- that setting is about motion, and gating this
+   made the theme switch snap for anyone with animations turned off in their OS. */
+:root.theme-transition,
+:root.theme-transition *,
+:root.theme-transition *::before,
+:root.theme-transition *::after {
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease,
+        box-shadow 300ms ease !important;
+    transition-delay: 0ms !important;
+}
+
+/* Reveal flourishes from mockups 7a / 7b. */
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.18);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-8px);
+    }
+    40% {
+        transform: translateX(8px);
+    }
+    60% {
+        transform: translateX(-5px);
+    }
+    80% {
+        transform: translateX(5px);
+    }
 }
